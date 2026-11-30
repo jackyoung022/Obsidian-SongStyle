@@ -2,7 +2,7 @@
 
 > 一套以宋式审美为线索的 Obsidian 主题。白日暖纸墨字，夜读黛蓝米白，以书卷、细线与留白承接文字。
 
-**版本：1.3.0** · 适配 Obsidian 1.6+ · [MIT License](LICENSE)
+**版本：1.3.1** · 适配 Obsidian 1.6+ · [MIT License](LICENSE)
 
 Songyun Qinghe is a community-made, Song-inspired Obsidian theme with light and dark palettes, paper grain, scroll-style callouts, and matching line icons. It works offline and does not load remote fonts or images.
 
@@ -24,7 +24,7 @@ Songyun Qinghe is a community-made, Song-inspired Obsidian theme with light and 
 
 - **宋式纸面与五套传统色**：深浅色模式共用 128px 均匀细颗粒并支持浓淡切换；除默认「清和」「灯下观书」外，新增浅色「天青」「松烟」与深色「漆夜墨玉」。
 - **宋版刻本秩序与素笺气韵**：宽屏写作区默认呈现极淡素笺栏线；主标题与 H1 采用文武双线及朱印起笔，H2 为双丝栏竖线，分割线为内联 SVG 花鱼尾纹，表格为文武双线乌丝栏，属性区为卷首牌记。
-- **读书圈点与册页装裱**：图片自带宣纸/黛青细边装裱与题跋图注，代码块转为碑拓双细内栏，空状态页置入淡墨远山方印微景；支持朱批高亮、书签题签标签、朱砂落印复选框与可选中文着重号批注。
+- **读书圈点与册页装裱**：图片自带宣纸/黛青细边装裱与题跋图注，代码块默认改为随纸韵自适应的素笺浅底（亦可在 Style Settings 中切换青灰淡墨、碑拓深墨或自定义底色与字色），空状态页置入淡墨远山方印微景；支持朱批高亮、书签题签标签、朱砂落印复选框与可选中文着重号批注。
 - **全局与单篇笺纸版式**：可在 Style Settings 一键切换全局默认版式（素笺工作笔记 / 清笺 / 刻本 / 竖排诗词），亦可按单篇笔记通过 `cssclasses`（`song-letter`、`song-book`、`song-vertical`、`song-plain`）单独指定。
 - **阅读优化**：正文行高、段距和行宽均为长文阅读调整，最大行宽可在 Style Settings 中调整。
 - **可选页边纸签目录**：安装 **Songyun Outline** 配套插件后，在正文左侧显示紧凑纸签；静止时隐藏文字，悬停原位展开，当前章节轻微突出。
@@ -163,7 +163,7 @@ cp -R Obsidian-SongStyle/宋韵·清和 "$VAULT/.obsidian/themes/"
 
 ### 方式三：发布包
 
-下载仓库中的 [`dist/Obsidian-SongStyle-v1.3.0.zip`](dist/Obsidian-SongStyle-v1.3.0.zip)。发布包使用 ASCII 文件名以兼容跨平台解压：
+下载仓库中的 [`dist/Obsidian-SongStyle-v1.3.1.zip`](dist/Obsidian-SongStyle-v1.3.1.zip)。发布包使用 ASCII 文件名以兼容跨平台解压：
 
 - 将 `Songyun-Qinghe/` 复制到 `.obsidian/themes/`。
 - 图标已内置，`snippets/songyun-icons.css` 为可选的独立片段。
@@ -203,13 +203,15 @@ cp -R Obsidian-SongStyle/宋韵·清和 "$VAULT/.obsidian/themes/"
   - **浅色纸韵**：`清和（暖宣 · 绛红，默认）` / `天青（汝窑 · 淡赭）` / `松烟（竹纸 · 竹青）`
   - **深色夜韵**：`灯下观书（黛蓝 · 暖金，默认）` / `漆夜墨玉（玄墨 · 青玉）`
   - **纸面颗粒浓淡**：`轻（默认）` / `柔` / `无`
+- **代码框**：
+  - **代码框风格**：`素笺浅底（随纸韵适配，默认）` / `青灰淡墨（柔灰中调）` / `碑拓深墨（经典深底）`
+  - **代码框背景色（自定义）**、**代码框文字色（自定义）**：浅色与深色模式独立取色，重置即恢复随当前纸韵与预设联动
 - **笺纸与排版**：
   - **默认版式**：全局一键切换 `素笺 · 工作笔记（默认）` / `清笺 · 朱丝双线` / `刻本 · 宋版古籍` / `竖排 · 诗词摘钞`
   - **正文栏宽度**：默认 `780px`，范围 `640–1040px`
   - **关闭写作区素笺边栏**、**中文圈点批注（着重号替代斜体）**、**长文首行缩进两字**、**汉字一级序号（一、二、三）**
 - **界面与配件**：
   - **使用 Obsidian 原生图标**：开启后恢复原生图标；默认关闭，显示宋韵图标
-  - **隐藏页边纸签目录**：默认关闭。适用于 Songyun Outline 配套插件或旧版 Floating TOC
 
 单篇笔记也可以在顶部属性 `cssclasses` 中写入 `song-letter`、`song-book`、`song-vertical` 或 `song-plain` 单独覆盖全局版式。示例笔记见 [`examples/宋韵笺纸与古籍展示.md`](examples/宋韵笺纸与古籍展示.md)。
 
@@ -223,8 +225,6 @@ cp -R Obsidian-SongStyle/宋韵·清和 "$VAULT/.obsidian/themes/"
 2. 将压缩包内的 `songyun-outline/` 文件夹放入 `<你的 Vault>/.obsidian/plugins/`。
 3. 在 Obsidian 的「设置 → 第三方插件」中重新加载并启用 **Songyun Outline**。
 4. 插件设置可分别控制阅读视图、编辑视图和移动端显示。
-
-主题 1.2.4 仍保留对旧版 Floating TOC 的兼容样式；安装 Songyun Outline 后无需再启用 Floating TOC。
 
 ### 恢复原生图标
 
@@ -297,7 +297,7 @@ Obsidian-SongStyle/
 │   ├── 宋韵书卷展示.md
 │   └── 宋韵笺纸与古籍展示.md
 └── dist/
-    └── Obsidian-SongStyle-v1.3.0.zip
+    └── Obsidian-SongStyle-v1.3.1.zip
 ```
 
 ## 兼容性
@@ -316,6 +316,12 @@ Obsidian-SongStyle/
 - 预览截图使用仓库内的示例笔记，不包含个人笔记内容。
 
 ## 更新记录
+
+### 1.3.1
+
+- 重新设计代码框配色：浅色模式默认由深墨底转为随纸韵自适应的「素笺浅底」（清和 `#F1EADC` / 天青 `#E6EEEA` / 松烟 `#ECECE5`），同步重配浅底宋韵墨彩语法高亮、双细内栏与复制按钮；深色模式默认代码框同步调柔（灯下观书 `#24303B` / 漆夜墨玉 `#1A1E22`）。
+- Style Settings 新增「代码框」配置组：支持一键切换「素笺浅底（默认）」「青灰淡墨（中调）」「碑拓深墨（经典深底）」三档风格，并开放浅/深色独立的「代码框背景色（自定义）」与「代码框文字色（自定义）」取色器，覆盖阅读视图与实时预览编辑态。
+- 精简主题 CSS：移除旧版 Floating TOC 兼容样式与对应的 `song-hide-floating-toc` 设置项（页边目录由独立插件 Songyun Outline 承载）。
 
 ### 1.3.0
 

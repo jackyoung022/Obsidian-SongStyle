@@ -19,7 +19,7 @@ Songyun Qinghe (宋韵·清和) brings the quiet colors and generous whitespace 
 
 - Warm paper, ink and rouge in light mode; blue-gray, ivory, warm gold and celadon in dark mode, with additional Song palettes (Tianqing, Songyan, Qiye Moyu) in Style Settings.
 - Fine paper grain (adjustable intensity), bundled directly in CSS for offline use.
-- Song woodblock & stationery typography: double-line titles, fish-tail dividers, double-ruled tables, woodblock Properties headers, paper-mounted images, and ink-rubbing code blocks.
+- Song woodblock & stationery typography: double-line titles, fish-tail dividers, double-ruled tables, woodblock Properties headers, paper-mounted images, and customizable code blocks (paper-light default with mist and ink-rubbing presets).
 - Scroll-style blockquotes and callouts, with the original folding and editing controls.
 - Matching line icons and folder scrolls that open and close with the folder.
 - Global and per-note stationery layouts (`song-letter`, `song-book`, `song-vertical`, `song-plain`), plus optional Chinese emphasis-dot annotation, first-line indent, and CJK ordered list numerals.
