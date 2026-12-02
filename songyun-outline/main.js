@@ -101,6 +101,18 @@ module.exports = class SongyunOutlinePlugin extends Plugin {
       () => this.scheduleCurrentUpdate(),
       { capture: true, passive: true }
     );
+    this.registerDomEvent(
+      document,
+      "pointerup",
+      () => this.scheduleCurrentUpdate(),
+      { capture: true, passive: true }
+    );
+    this.registerDomEvent(
+      document,
+      "selectionchange",
+      () => this.scheduleCurrentUpdate(),
+      { capture: true, passive: true }
+    );
     this.registerDomEvent(window, "resize", () => this.scheduleRefresh());
 
     const classObserver = new MutationObserver(() => this.scheduleRefresh());
@@ -249,7 +261,7 @@ module.exports = class SongyunOutlinePlugin extends Plugin {
     wrapper.append(nav);
     view.contentEl.append(wrapper);
 
-    const state = { wrapper, nav, list, headings };
+    const state = { wrapper, nav, list, headings, currentLine: null };
     this.viewStates.set(view, state);
     this.updateCurrent(view, state);
   }
@@ -262,6 +274,15 @@ module.exports = class SongyunOutlinePlugin extends Plugin {
       .sort((a, b) => a.position.start.line - b.position.start.line);
   }
 
+  getCursorLine(view) {
+    try {
+      const line = view.editor?.getCursor?.("head")?.line;
+      return Number.isFinite(line) ? Math.max(0, line) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   getScrollLine(view) {
     try {
       const line = view.currentMode?.getScroll?.();
@@ -271,19 +292,31 @@ module.exports = class SongyunOutlinePlugin extends Plugin {
     }
   }
 
+  getActiveLine(view) {
+    if (view.getMode() === "source") {
+      const cursorLine = this.getCursorLine(view);
+      if (cursorLine != null) return cursorLine;
+    }
+    return this.getScrollLine(view);
+  }
+
   updateCurrent(view, state) {
     if (!state?.list?.isConnected) return;
-    const scrollLine = this.getScrollLine(view);
+    const activeLine = this.getActiveLine(view);
     let current = state.headings[0];
     for (const heading of state.headings) {
-      if (heading.position.start.line <= scrollLine) current = heading;
+      if (heading.position.start.line <= activeLine) current = heading;
       else break;
     }
     if (!current) return;
 
+    const currentLine = current.position.start.line;
+    if (state.currentLine === currentLine) return;
+    state.currentLine = currentLine;
+
     let activeItem = null;
     state.list.querySelectorAll(".songyun-outline-item").forEach((item) => {
-      const active = Number(item.dataset.line) === current.position.start.line;
+      const active = Number(item.dataset.line) === currentLine;
       item.classList.toggle("is-current", active);
       if (active) activeItem = item;
     });
